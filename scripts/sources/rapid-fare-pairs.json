@@ -1,0 +1,662 @@
+{
+ "SKRP|DL2": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "PHASE-2"
+   ]
+  ],
+  "stations": 2
+ },
+ "SKRP|DL3": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "PHASE-3"
+   ]
+  ],
+  "stations": 6
+ },
+ "SKRP|BEL": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "BELVEDERE TOWERS"
+   ]
+  ],
+  "stations": 3
+ },
+ "SKRP|MAL": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "MOULSARI AVENUE"
+   ]
+  ],
+  "stations": 5
+ },
+ "SKRP|GAT": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "CYBER CITY"
+   ]
+  ],
+  "stations": 4
+ },
+ "SKRP|PH1": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "PHASE-1"
+   ]
+  ],
+  "stations": 2
+ },
+ "SKRP|SUL": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "SECTOR-42-43"
+   ]
+  ],
+  "stations": 3
+ },
+ "SKRP|S55": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "SECTOR 55-56"
+   ]
+  ],
+  "stations": 6
+ },
+ "SKRP|S53": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 4
+ },
+ "SKRP|AIT": {
+  "wd": 31,
+  "we": 31,
+  "route": [
+   [
+    "RMGL",
+    "SIKANDERPUR",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 5
+ },
+ "DL2|DL3": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "PHASE-3"
+   ]
+  ],
+  "stations": 5
+ },
+ "DL2|BEL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "BELVEDERE TOWERS"
+   ]
+  ],
+  "stations": 2
+ },
+ "DL2|MAL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "MOULSARI AVENUE"
+   ]
+  ],
+  "stations": 4
+ },
+ "DL2|GAT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "CYBER CITY"
+   ]
+  ],
+  "stations": 3
+ },
+ "DL2|PH1": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "PHASE-1"
+   ]
+  ],
+  "stations": 3
+ },
+ "DL2|SUL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "SECTOR-42-43"
+   ]
+  ],
+  "stations": 4
+ },
+ "DL2|S55": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "SECTOR 55-56"
+   ]
+  ],
+  "stations": 7
+ },
+ "DL2|S53": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 5
+ },
+ "DL2|AIT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-2",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 6
+ },
+ "DL3|BEL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-3",
+    "BELVEDERE TOWERS"
+   ]
+  ],
+  "stations": 3
+ },
+ "DL3|MAL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-3",
+    "MOULSARI AVENUE"
+   ]
+  ],
+  "stations": 5
+ },
+ "DL3|GAT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-3",
+    "CYBER CITY"
+   ]
+  ],
+  "stations": 4
+ },
+ "DL3|PH1": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-3",
+    "PHASE-1"
+   ]
+  ],
+  "stations": 4
+ },
+ "DL3|SUL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-3",
+    "SECTOR-42-43"
+   ]
+  ],
+  "stations": 5
+ },
+ "DL3|S55": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-3",
+    "SECTOR 55-56"
+   ]
+  ],
+  "stations": 8
+ },
+ "DL3|S53": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-3",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 6
+ },
+ "DL3|AIT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-3",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 7
+ },
+ "BEL|MAL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "BELVEDERE TOWERS",
+    "MOULSARI AVENUE"
+   ]
+  ],
+  "stations": 3
+ },
+ "BEL|GAT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "BELVEDERE TOWERS",
+    "CYBER CITY"
+   ]
+  ],
+  "stations": 2
+ },
+ "BEL|PH1": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "BELVEDERE TOWERS",
+    "PHASE-1"
+   ]
+  ],
+  "stations": 7
+ },
+ "BEL|SUL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "BELVEDERE TOWERS",
+    "SECTOR-42-43"
+   ]
+  ],
+  "stations": 8
+ },
+ "BEL|S55": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "BELVEDERE TOWERS",
+    "SECTOR 55-56"
+   ]
+  ],
+  "stations": 11
+ },
+ "BEL|S53": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "BELVEDERE TOWERS",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 9
+ },
+ "BEL|AIT": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "BELVEDERE TOWERS",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 10
+ },
+ "MAL|GAT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "MOULSARI AVENUE",
+    "CYBER CITY"
+   ]
+  ],
+  "stations": 5
+ },
+ "MAL|PH1": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "MOULSARI AVENUE",
+    "PHASE-1"
+   ]
+  ],
+  "stations": 5
+ },
+ "MAL|SUL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "MOULSARI AVENUE",
+    "SECTOR-42-43"
+   ]
+  ],
+  "stations": 6
+ },
+ "MAL|S55": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "MOULSARI AVENUE",
+    "SECTOR 55-56"
+   ]
+  ],
+  "stations": 9
+ },
+ "MAL|S53": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "MOULSARI AVENUE",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 7
+ },
+ "MAL|AIT": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "MOULSARI AVENUE",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 8
+ },
+ "GAT|PH1": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "CYBER CITY",
+    "PHASE-1"
+   ]
+  ],
+  "stations": 6
+ },
+ "GAT|SUL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "CYBER CITY",
+    "SECTOR-42-43"
+   ]
+  ],
+  "stations": 7
+ },
+ "GAT|S55": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "CYBER CITY",
+    "SECTOR 55-56"
+   ]
+  ],
+  "stations": 10
+ },
+ "GAT|S53": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "CYBER CITY",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 8
+ },
+ "GAT|AIT": {
+  "wd": 35,
+  "we": 35,
+  "route": [
+   [
+    "RMGL",
+    "CYBER CITY",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 9
+ },
+ "PH1|SUL": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-1",
+    "SECTOR-42-43"
+   ]
+  ],
+  "stations": 2
+ },
+ "PH1|S55": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-1",
+    "SECTOR 55-56"
+   ]
+  ],
+  "stations": 5
+ },
+ "PH1|S53": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-1",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 3
+ },
+ "PH1|AIT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "PHASE-1",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 4
+ },
+ "SUL|S55": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "SECTOR-42-43",
+    "SECTOR 55-56"
+   ]
+  ],
+  "stations": 4
+ },
+ "SUL|S53": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "SECTOR-42-43",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 2
+ },
+ "SUL|AIT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "SECTOR-42-43",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 3
+ },
+ "S55|S53": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "SECTOR 55-56",
+    "SECTOR-53-54"
+   ]
+  ],
+  "stations": 3
+ },
+ "S55|AIT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "SECTOR 55-56",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 2
+ },
+ "S53|AIT": {
+  "wd": 20,
+  "we": 20,
+  "route": [
+   [
+    "RMGL",
+    "SECTOR-53-54",
+    "SECTOR-54 CHOWK"
+   ]
+  ],
+  "stations": 2
+ }
+}
