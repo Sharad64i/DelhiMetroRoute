@@ -5,7 +5,7 @@ import { lineDisplayName, formatDuration, formatEffectiveDate, formatMinutesShor
 import type { DayType, Journey, Objective, RawLine, RawStation, Step } from './lib/types';
 import { StationPicker } from './components/StationPicker';
 import { ResultCards } from './components/ResultCards';
-import { InfoIcon, MetroIcon, SwapIcon } from './components/icons';
+import { BookmarkIcon, GitHubIcon, InfoIcon, MetroIcon, SettingsIcon, SwapIcon, XIcon } from './components/icons';
 
 const net = getNetwork();
 const router = compileRouter(net);
@@ -63,12 +63,15 @@ function directionText(lineId: string, fromId: string, toId: string): string {
   return `toward ${stationName(toId)}`;
 }
 
+const SITE_URL = 'https://sharad64i.github.io/DelhiMetroRoute/';
+
 export default function App() {
   const [origin, setOrigin] = useState<RawStation>(() => pickStation(DEFAULT_ORIGIN));
   const [destination, setDestination] = useState<RawStation>(() => pickStation(DEFAULT_DESTINATION));
   const [dayType, setDayType] = useState<DayType>(() => dayTypeForDate(new Date()));
   const [active, setActive] = useState<Objective>('cheapest');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [bookmarkNote, setBookmarkNote] = useState('');
 
   const journeys = useMemo(() => planAll(router, origin.id, destination.id, dayType), [origin.id, destination.id, dayType]);
 
@@ -81,6 +84,27 @@ export default function App() {
   const swap = () => {
     setOrigin(destination);
     setDestination(origin);
+  };
+
+  const handleBookmark = async () => {
+    const url = window.location.href || SITE_URL;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'DelhiMetroRoute', url });
+        setBookmarkNote('Use your browser share menu to add a bookmark.');
+        return;
+      }
+    } catch {
+      // User cancelled share or share failed; fall back to copy.
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      setBookmarkNote('Link copied. Press Ctrl+D (or Cmd+D on Mac) to bookmark it.');
+    } catch {
+      setBookmarkNote(`Bookmark this link: ${url}`);
+    }
+    window.setTimeout(() => setBookmarkNote(''), 5000);
   };
 
   return (
@@ -98,17 +122,29 @@ export default function App() {
               <p className="brand-subtitle">Delhi NCR Metro &amp; RRTS Route Planner</p>
             </div>
           </div>
-          <button
-            type="button"
-            className="settings-btn"
-            aria-label={settingsOpen ? 'Close settings' : 'Open settings'}
-            aria-expanded={settingsOpen}
-            aria-controls="settings-panel"
-            onClick={() => setSettingsOpen((v) => !v)}
-          >
-            <SettingsIcon />
-          </button>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Bookmark this app"
+              title="Bookmark this app"
+              onClick={handleBookmark}
+            >
+              <BookmarkIcon size={20} />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label={settingsOpen ? 'Close settings' : 'Open settings'}
+              aria-expanded={settingsOpen}
+              aria-controls="settings-panel"
+              onClick={() => setSettingsOpen((v) => !v)}
+            >
+              <SettingsIcon size={20} />
+            </button>
+          </div>
         </div>
+        {bookmarkNote && <p className="bookmark-note" role="status">{bookmarkNote}</p>}
         {settingsOpen && (
           <div id="settings-panel" className="settings-panel">
             <div className="settings-inner">
@@ -203,19 +239,28 @@ export default function App() {
         <p className="source-note">
           Data checked {formatEffectiveDate(net.data.meta.effectiveDate)}. {net.stations.length} stations. Not affiliated with DMRC, NMRC, Rapid Metro or NCRTC.
         </p>
+
+        <footer className="site-footer">
+          <p className="made-by">
+            <span>Made by Sharad</span>
+            <span className="made-by-links">
+              <a className="icon-link" href="https://x.com/Sharad64i" target="_blank" rel="noreferrer noopener" aria-label="X profile">
+                <XIcon size={15} />
+                <span>@Sharad64i</span>
+              </a>
+              <a className="icon-link" href="https://github.com/Sharad64i" target="_blank" rel="noreferrer noopener" aria-label="GitHub profile">
+                <GitHubIcon size={15} />
+                <span>Sharad64i</span>
+              </a>
+            </span>
+          </p>
+        </footer>
       </main>
     </div>
   );
 }
 
-function SettingsIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="3" />
-      <path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.8-3.1-2.5 1a7 7 0 0 0-1.7-1l-.4-2.7h-3.6l-.4 2.7a7 7 0 0 0-1.7 1l-2.5-1-1.8 3.1L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.8 3.1 2.5-1a7 7 0 0 0 1.7 1l.4 2.7h3.6l.4-2.7a7 7 0 0 0 1.7-1l2.5 1 1.8-3.1L18.9 13a7 7 0 0 0 .1-1Z" />
-    </svg>
-  );
-}
+
 
 function renderTimeline(journey: Journey) {
   const steps = journey.steps;

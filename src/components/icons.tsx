@@ -1,88 +1,44 @@
-import type { ReactNode, SVGProps } from 'react';
+import { ArrowLeftRight, Bookmark, Info, Search, Settings, TrainFront } from 'lucide-react';
+import type { LucideProps } from 'lucide-react';
 
-type IconProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
-  size?: number;
-  children?: ReactNode;
-};
+type IconProps = LucideProps;
 
-function Icon({ size = 20, children, ...rest }: IconProps) {
+export function MetroIcon(props: IconProps) {
+  return <TrainFront aria-hidden="true" strokeWidth={1.8} {...props} />;
+}
+
+export function SwapIcon(props: IconProps) {
+  return <ArrowLeftRight aria-hidden="true" strokeWidth={1.8} {...props} />;
+}
+
+export function SearchIcon(props: IconProps) {
+  return <Search aria-hidden="true" strokeWidth={1.8} {...props} />;
+}
+
+export function InfoIcon(props: IconProps) {
+  return <Info aria-hidden="true" strokeWidth={1.8} {...props} />;
+}
+
+export function SettingsIcon(props: IconProps) {
+  return <Settings aria-hidden="true" strokeWidth={1.8} {...props} />;
+}
+
+export function BookmarkIcon(props: IconProps) {
+  return <Bookmark aria-hidden="true" strokeWidth={1.8} {...props} />;
+}
+
+export function GitHubIcon({ size = 20, ...props }: IconProps) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      {...rest}
-    >
-      {children}
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+      <path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.455-1.185-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.566 2.341 1.114 2.91.852.091-.662.35-1.114.636-1.37-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.03-2.753-.103-.26-.447-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 7.96c.85.004 1.705.118 2.504.346 1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.717 1.028 1.633 1.028 2.753 0 3.941-2.339 4.809-4.566 5.062.359.318.678.946.678 1.907 0 1.377-.012 2.487-.012 2.825 0 .273.18.59.687.49C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z" />
     </svg>
   );
 }
 
-export function MetroIcon(props: IconProps) {
+export function XIcon({ size = 20, ...props }: IconProps) {
   return (
-    <Icon {...props}>
-      <rect x="6" y="3.5" width="12" height="14" rx="3" />
-      <path d="M9 17.5 7.5 20.5" />
-      <path d="M15 17.5 16.5 20.5" />
-      <path d="M8.5 12h7" />
-      <circle cx="9.2" cy="14.2" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="14.8" cy="14.2" r="0.8" fill="currentColor" stroke="none" />
-      <path d="M9 7h6" />
-    </Icon>
-  );
-}
-
-export function SwapIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M7 7h11l-3-3" />
-      <path d="m15 7 3 3" />
-      <path d="M17 17H6l3-3" />
-      <path d="m9 17-3 3" />
-    </Icon>
-  );
-}
-
-export function SearchIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m16.2 16.2 3.8 3.8" />
-    </Icon>
-  );
-}
-
-export function ChevronDownIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m6 9 6 6 6-6" />
-    </Icon>
-  );
-}
-
-export function InfoIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 10.8v5" />
-      <circle cx="12" cy="7.8" r="0.7" fill="currentColor" stroke="none" />
-    </Icon>
-  );
-}
-
-export function WalkIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12.5" cy="5" r="1.5" />
-      <path d="m9.5 20 2-5.2-2.2-2 .9-3.8 3.2-1.4 2 2.6 2.4 1.1" />
-      <path d="m13.2 9.4-1 4.7 2.6 1.9.7 4" />
-    </Icon>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
   );
 }
