@@ -198,10 +198,10 @@ ul, ol {
 /* Station row */
 .station-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  gap: 14px;
   align-items: end;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .station-field {
   min-width: 0;
@@ -212,7 +212,7 @@ ul, ol {
 }
 .station-label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   font-size: 0.9rem;
   font-weight: 700;
   color: #2a2a2a;
@@ -257,18 +257,20 @@ ul, ol {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 4px;
+  padding-bottom: 5px;
 }
 .swap-btn {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 1px solid #cfcfcf;
-  border-radius: 10px;
+  border-radius: 999px;
   background: #fff;
   color: #444;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 .swap-btn:hover {
@@ -733,16 +735,16 @@ ul, ol {
 
   .station-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 8px;
   }
   .swap-wrap {
     padding: 0;
-    justify-content: flex-start;
+    justify-content: center;
+    margin: -2px 0;
   }
   .swap-btn {
-    width: 100%;
-    max-width: 120px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
   }
 
   .route-options {
