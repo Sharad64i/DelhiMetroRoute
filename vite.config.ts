@@ -34,8 +34,8 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'any',
-        theme_color: '#f3f1ec',
-        background_color: '#f3f1ec',
+        theme_color: '#eae8e2',
+        background_color: '#eae8e2',
         categories: ['travel', 'navigation', 'utilities'],
         icons: [
           {
