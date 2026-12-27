@@ -7,17 +7,18 @@ import { SearchIcon } from './icons';
 
 interface StationPickerProps {
   net: Network;
-  station: RawStation;
+  station: RawStation | null;
   label: string;
+  placeholder: string;
   excludeId?: string;
   onSelect: (station: RawStation) => void;
 }
 
-export function StationPicker({ net, station, label, excludeId, onSelect }: StationPickerProps) {
+export function StationPicker({ net, station, label, placeholder, excludeId, onSelect }: StationPickerProps) {
   const inputId = useId();
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState(station.name);
+  const [query, setQuery] = useState(station?.name ?? '');
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
 
@@ -28,9 +29,9 @@ export function StationPicker({ net, station, label, excludeId, onSelect }: Stat
   const activeIndex = hits.length === 0 ? -1 : Math.min(highlight, hits.length - 1);
 
   useEffect(() => {
-    setQuery(station.name);
+    setQuery(station?.name ?? '');
     setOpen(false);
-  }, [station.id, station.name]);
+  }, [station?.id, station?.name]);
 
   const choose = (next: RawStation) => {
     if (next.id === excludeId) return;
@@ -43,15 +44,15 @@ export function StationPicker({ net, station, label, excludeId, onSelect }: Stat
 
   const handleFocus = () => {
     setOpen(true);
-    setQuery(station.name);
-    const existing = hits.findIndex((hit) => hit.station.id === station.id);
+    setQuery(station?.name ?? '');
+    const existing = station ? hits.findIndex((hit) => hit.station.id === station.id) : -1;
     setHighlight(existing >= 0 ? existing : 0);
     window.requestAnimationFrame(() => inputRef.current?.select());
   };
 
   const handleBlur = () => {
     setOpen(false);
-    setQuery(station.name);
+    setQuery(station?.name ?? '');
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -77,11 +78,11 @@ export function StationPicker({ net, station, label, excludeId, onSelect }: Stat
       if (open) {
         event.preventDefault();
         setOpen(false);
-        setQuery(station.name);
+        setQuery(station?.name ?? '');
       }
     } else if (event.key === 'Tab') {
       setOpen(false);
-      setQuery(station.name);
+      setQuery(station?.name ?? '');
     }
   };
 
@@ -109,7 +110,7 @@ export function StationPicker({ net, station, label, excludeId, onSelect }: Stat
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          placeholder="Search station"
+          placeholder={placeholder}
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);

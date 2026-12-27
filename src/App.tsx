@@ -10,15 +10,6 @@ import { BookmarkIcon, GitHubIcon, InfoIcon, MetroIcon, SettingsIcon, SwapIcon, 
 const net = getNetwork();
 const router = compileRouter(net);
 
-const DEFAULT_ORIGIN = 'DSTO';
-const DEFAULT_DESTINATION = 'HCC';
-
-function pickStation(id: string): RawStation {
-  const station = net.stationById.get(id);
-  if (!station) throw new Error(`Unknown station: ${id}`);
-  return station;
-}
-
 function stationName(id: string): string {
   return net.stationById.get(id)?.name ?? id;
 }
@@ -66,18 +57,21 @@ function directionText(lineId: string, fromId: string, toId: string): string {
 const SITE_URL = 'https://sharad64i.github.io/DelhiMetroRoute/';
 
 export default function App() {
-  const [origin, setOrigin] = useState<RawStation>(() => pickStation(DEFAULT_ORIGIN));
-  const [destination, setDestination] = useState<RawStation>(() => pickStation(DEFAULT_DESTINATION));
+  const [origin, setOrigin] = useState<RawStation | null>(null);
+  const [destination, setDestination] = useState<RawStation | null>(null);
   const [dayType, setDayType] = useState<DayType>(() => dayTypeForDate(new Date()));
   const [active, setActive] = useState<Objective>('cheapest');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [bookmarkNote, setBookmarkNote] = useState('');
 
-  const journeys = useMemo(() => planAll(router, origin.id, destination.id, dayType), [origin.id, destination.id, dayType]);
+  const journeys = useMemo(() => {
+    if (!origin || !destination) return null;
+    return planAll(router, origin.id, destination.id, dayType);
+  }, [origin, destination, dayType]);
 
   useEffect(() => {
     setActive('cheapest');
-  }, [origin.id, destination.id, dayType]);
+  }, [origin?.id, destination?.id, dayType]);
 
   const activeJourney = journeys ? journeys[active] : null;
 
@@ -168,16 +162,32 @@ export default function App() {
       <main id="main-content" className="page">
         <section className="planner" aria-label="Route planner">
           <div className="station-row">
-            <StationPicker net={net} station={origin} label="From" excludeId={destination.id} onSelect={setOrigin} />
+            <StationPicker
+              net={net}
+              station={origin}
+              label="From"
+              placeholder="Enter source station"
+              excludeId={destination?.id}
+              onSelect={setOrigin}
+            />
             <div className="swap-wrap">
               <button type="button" className="swap-btn" onClick={swap} aria-label="Swap origin and destination">
                 <SwapIcon size={18} />
               </button>
             </div>
-            <StationPicker net={net} station={destination} label="To" excludeId={origin.id} onSelect={setDestination} />
+            <StationPicker
+              net={net}
+              station={destination}
+              label="To"
+              placeholder="Enter destination station"
+              excludeId={origin?.id}
+              onSelect={setDestination}
+            />
           </div>
 
-          {origin.id === destination.id ? (
+          {!origin || !destination ? (
+            <p className="inline-notice" role="status">Select a source and destination station to see route options.</p>
+          ) : origin.id === destination.id ? (
             <p className="inline-notice" role="status">Origin and destination cannot be the same. Choose a different station.</p>
           ) : journeys && activeJourney ? (
             <>
