@@ -5,7 +5,8 @@ import { lineDisplayName, formatDuration, formatEffectiveDate, formatMinutesShor
 import type { DayType, Journey, Objective, RawLine, RawStation, Step } from './lib/types';
 import { StationPicker } from './components/StationPicker';
 import { ResultCards } from './components/ResultCards';
-import { BookmarkIcon, GitHubIcon, InfoIcon, MetroIcon, SettingsIcon, SwapIcon, XIcon } from './components/icons';
+import { BookmarkIcon, GitHubIcon, InfoIcon, MetroIcon, SwapIcon, XIcon } from './components/icons';
+import { MetroMap } from './components/MetroMap';
 
 const net = getNetwork();
 const router = compileRouter(net);
@@ -57,11 +58,11 @@ function directionText(lineId: string, fromId: string, toId: string): string {
 const SITE_URL = 'https://sharad64i.github.io/DelhiMetroRoute/';
 
 export default function App() {
+  const [view, setView] = useState<'home' | 'map'>('home');
   const [origin, setOrigin] = useState<RawStation | null>(null);
   const [destination, setDestination] = useState<RawStation | null>(null);
   const [dayType, setDayType] = useState<DayType>(() => dayTypeForDate(new Date()));
   const [active, setActive] = useState<Objective>('cheapest');
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [bookmarkNote, setBookmarkNote] = useState('');
 
   const journeys = useMemo(() => {
@@ -101,6 +102,19 @@ export default function App() {
     window.setTimeout(() => setBookmarkNote(''), 5000);
   };
 
+  if (view === 'map') {
+    return (
+      <MetroMap
+        dayType={dayType}
+        onBack={() => setView('home')}
+        origin={origin}
+        destination={destination}
+        onSelectOrigin={setOrigin}
+        onSelectDestination={setDestination}
+      />
+    );
+  }
+
   return (
     <div className="app">
       <a className="skip-link" href="#main-content">Skip to route planner</a>
@@ -117,46 +131,15 @@ export default function App() {
             </div>
           </div>
           <div className="header-actions">
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label="Bookmark this app"
-              title="Bookmark this app"
-              onClick={handleBookmark}
-            >
+            <button type="button" className="icon-btn" aria-label="Bookmark this app" title="Bookmark this app" onClick={handleBookmark}>
               <BookmarkIcon size={20} />
             </button>
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={settingsOpen ? 'Close settings' : 'Open settings'}
-              aria-expanded={settingsOpen}
-              aria-controls="settings-panel"
-              onClick={() => setSettingsOpen((v) => !v)}
-            >
-              <SettingsIcon size={20} />
+            <button type="button" className="map-nav-btn" onClick={() => setView('map')}>
+              Metro Map
             </button>
           </div>
         </div>
         {bookmarkNote && <p className="bookmark-note" role="status">{bookmarkNote}</p>}
-        {settingsOpen && (
-          <div id="settings-panel" className="settings-panel">
-            <div className="settings-inner">
-              <p className="settings-label">Fare day</p>
-              <div className="day-toggle" role="radiogroup" aria-label="Fare day">
-                <label className={`day-toggle-option${dayType === 'weekday' ? ' is-selected' : ''}`}>
-                  <input type="radio" name="dayType" value="weekday" checked={dayType === 'weekday'} onChange={() => setDayType('weekday')} />
-                  <span>Mon–Sat</span>
-                </label>
-                <label className={`day-toggle-option${dayType === 'holiday' ? ' is-selected' : ''}`}>
-                  <input type="radio" name="dayType" value="holiday" checked={dayType === 'holiday'} onChange={() => setDayType('holiday')} />
-                  <span>Sun / holiday</span>
-                </label>
-              </div>
-              <p className="settings-note">DMRC and Aqua Line fares can differ on Sundays/holidays. Other operators remain the same.</p>
-            </div>
-          </div>
-        )}
       </header>
 
       <main id="main-content" className="page">
@@ -183,6 +166,20 @@ export default function App() {
               excludeId={origin?.id}
               onSelect={setDestination}
             />
+          </div>
+
+          <div className="fare-day-row">
+            <span className="settings-label">Fare day</span>
+            <div className="day-toggle" role="radiogroup" aria-label="Fare day">
+              <label className={`day-toggle-option${dayType === 'weekday' ? ' is-selected' : ''}`}>
+                <input type="radio" name="dayType" value="weekday" checked={dayType === 'weekday'} onChange={() => setDayType('weekday')} />
+                <span>Mon–Sat</span>
+              </label>
+              <label className={`day-toggle-option${dayType === 'holiday' ? ' is-selected' : ''}`}>
+                <input type="radio" name="dayType" value="holiday" checked={dayType === 'holiday'} onChange={() => setDayType('holiday')} />
+                <span>Sun / holiday</span>
+              </label>
+            </div>
           </div>
 
           {!origin || !destination ? (
