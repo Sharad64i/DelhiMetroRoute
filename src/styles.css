@@ -1,8 +1,8 @@
 /* DelhiMetroRoute - minimalist monochrome UI */
 :root {
-  --bg: #eae8e2;
+  --bg: #efe9dc;
   --surface: #faf9f6;
-  --surface-muted: #f2f0eb;
+  --surface-muted: #f7f3e8;
   --surface-selected: #eae7e1;
   --line: #d4d1ca;
   --line-strong: #1c1c1c;
@@ -58,7 +58,7 @@ ul, ol {
   left: -9999px;
   top: 0;
   padding: 10px 14px;
-  background: #f2f0eb;
+  background: #f7f3e8;
   color: #2a2a2a;
   border: 1px solid #2a2a2a;
   z-index: 1000;
@@ -71,7 +71,7 @@ ul, ol {
 
 /* Header */
 .site-header {
-  background: #f2f0eb;
+  background: #f7f3e8;
   border-bottom: 1px solid var(--line);
 }
 .site-header-inner {
@@ -129,8 +129,8 @@ ul, ol {
   padding: 0;
 }
 .icon-btn:hover {
-  background: #ebe9e4;
-  border-color: #d3d0c9;
+  background: #f1ecdf;
+  border-color: #d0c8b8;
 }
 .icon-btn:focus-visible,
 .swap-btn:focus-visible,
@@ -143,8 +143,8 @@ ul, ol {
 }
 
 .settings-panel {
-  border-top: 1px solid #dddad3;
-  background: #efede8;
+  border-top: 1px solid #d9d2c3;
+  background: #f4efe4;
 }
 .settings-inner {
   max-width: 1120px;
@@ -170,15 +170,15 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   padding: 8px 14px;
-  border: 1px solid #bebbb4;
+  border: 1px solid #bcb3a4;
   border-radius: 8px;
-  background: #f2f0eb;
+  background: #f7f3e8;
   font-size: 0.86rem;
   color: #555555;
   cursor: pointer;
 }
 .day-toggle-option.is-selected {
-  background: #e1ded7;
+  background: #e5ddcc;
   border-color: #6a6a6a;
   color: #2a2a2a;
 }
@@ -248,9 +248,9 @@ ul, ol {
   min-width: 0;
   height: 52px;
   padding: 10px 14px 10px 42px;
-  border: 1px solid #bebbb4;
+  border: 1px solid #bcb3a4;
   border-radius: 10px;
-  background: #f2f0eb;
+  background: #f7f3e8;
   font-size: 1rem;
   line-height: 1.3;
   color: #2a2a2a;
@@ -277,9 +277,9 @@ ul, ol {
   width: 40px;
   height: 40px;
   padding: 0;
-  border: 1px solid #bebbb4;
+  border: 1px solid #bcb3a4;
   border-radius: 999px;
-  background: #f2f0eb;
+  background: #f7f3e8;
   color: #555555;
   display: inline-flex;
   align-items: center;
@@ -288,7 +288,7 @@ ul, ol {
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 .swap-btn:hover {
-  background: #ebe9e4;
+  background: #f1ecdf;
   border-color: #8F8D88;
 }
 
@@ -298,8 +298,8 @@ ul, ol {
   left: 0;
   right: 0;
   z-index: 40;
-  background: #f2f0eb;
-  border: 1px solid #c9c6bf;
+  background: #f7f3e8;
+  border: 1px solid #cfc6b6;
   border-radius: 10px;
   padding: 4px;
   max-height: min(360px, 55vh);
@@ -322,7 +322,7 @@ ul, ol {
 }
 .station-option:hover,
 .station-option.is-active {
-  background: #e8e6e0;
+  background: #ece6d8;
 }
 .station-option-main {
   display: flex;
@@ -364,8 +364,8 @@ ul, ol {
   padding: 18px 0;
   color: #6a6a6a;
   font-size: 0.95rem;
-  border-top: 1px solid #d8d5ce;
-  border-bottom: 1px solid #d8d5ce;
+  border-top: 1px solid #d4ccbc;
+  border-bottom: 1px solid #d4ccbc;
   margin-bottom: 24px;
 }
 
@@ -380,8 +380,8 @@ ul, ol {
 }
 .route-option {
   appearance: none;
-  border: 1px solid #bebbb4;
-  background: #f2f0eb;
+  border: 1px solid #bcb3a4;
+  background: #f7f3e8;
   border-radius: 10px;
   padding: 22px 16px;
   min-height: 86px;
@@ -400,11 +400,11 @@ ul, ol {
   overflow-wrap: anywhere;
 }
 .route-option:hover {
-  background: #efede8;
+  background: #f4efe4;
   border-color: #8F8D88;
 }
 .route-option.is-selected {
-  background: #e1ded7;
+  background: #e5ddcc;
   border-color: #2a2a2a;
   box-shadow: inset 0 0 0 1px #2a2a2a;
 }
@@ -428,8 +428,8 @@ ul, ol {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
   align-items: stretch;
-  background: #f2f0eb;
-  border: 1px solid #c9c6bf;
+  background: #f7f3e8;
+  border: 1px solid #cfc6b6;
   border-radius: 10px;
   margin-bottom: 12px;
   overflow: hidden;
@@ -441,7 +441,7 @@ ul, ol {
 }
 .summary-divider {
   width: 1px;
-  background: #ccc9c2;
+  background: #c7beb0;
   align-self: stretch;
   margin: 18px 0;
 }
@@ -528,7 +528,7 @@ ul, ol {
   height: 14px;
   margin-top: 6px;
   border-radius: 50%;
-  background: #f2f0eb;
+  background: #f7f3e8;
   border: 2px solid #333333;
   flex: 0 0 auto;
 }
@@ -543,14 +543,14 @@ ul, ol {
   width: 16px;
   height: 16px;
   margin-top: 18px;
-  background: #f2f0eb;
+  background: #f7f3e8;
   border-width: 2px;
 }
 .tl-dot--small {
   width: 10px;
   height: 10px;
   margin-top: 8px;
-  background: #f2f0eb;
+  background: #f7f3e8;
   border-width: 1.5px;
   border-color: #6a6a6a;
 }
@@ -645,7 +645,7 @@ ul, ol {
   margin: 10px 0 0;
   padding: 0;
   list-style: none;
-  border-left: 1px solid #ccc9c2;
+  border-left: 1px solid #c7beb0;
   margin-left: 4px;
 }
 .mid-station {
@@ -663,7 +663,7 @@ ul, ol {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #f2f0eb;
+  background: #f7f3e8;
   border: 1px solid #777;
 }
 .mid-station-name {
@@ -677,8 +677,8 @@ ul, ol {
 
 /* Interchange card */
 .interchange-card {
-  background: #ebe9e4;
-  border: 1px solid #bebbb4;
+  background: #f1ecdf;
+  border: 1px solid #bcb3a4;
   border-radius: 10px;
   padding: 18px 20px;
 }
@@ -698,8 +698,8 @@ ul, ol {
 .info-card {
   margin-top: 34px;
   padding: 18px 20px;
-  background: #e8e6e0;
-  border: 1px solid #c9c6bf;
+  background: #ece6d8;
+  border: 1px solid #cfc6b6;
   border-radius: 10px;
   display: flex;
   gap: 14px;
@@ -720,7 +720,7 @@ ul, ol {
 .source-note {
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid #d3d0c9;
+  border-top: 1px solid #d0c8b8;
   font-size: 0.78rem;
   line-height: 1.75;
   color: #737373;
@@ -729,7 +729,7 @@ ul, ol {
 .site-footer {
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 1px solid #d8d5ce;
+  border-top: 1px solid #d4ccbc;
 }
 .made-by {
   display: flex;
@@ -899,7 +899,7 @@ ul, ol {
 }
 
 @media print {
-  body { background: #f2f0eb; }
+  body { background: #f7f3e8; }
   .icon-btn, .swap-btn, .skip-link, .bookmark-note { display: none !important; }
   .site-header, .summary-card, .interchange-card, .info-card { box-shadow: none; }
 }
