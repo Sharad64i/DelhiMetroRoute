@@ -34,9 +34,8 @@ async function main() {
 
   try {
     await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 60000 });
-    await page.waitForSelector('.result-card');
+    await page.waitForSelector('.route-option');
 
-    // Wait for the service worker to be active, then reload so it controls the page.
     await page.waitForFunction(async () => {
       const reg = await navigator.serviceWorker.getRegistration();
       return !!reg?.active;
@@ -44,33 +43,24 @@ async function main() {
     await page.waitForTimeout(1000);
     if (!(await page.evaluate(() => !!navigator.serviceWorker.controller))) {
       await page.reload({ waitUntil: 'networkidle', timeout: 60000 });
-      await page.waitForSelector('.result-card');
+      await page.waitForSelector('.route-option');
     }
-    await page.waitForFunction(() => navigator.serviceWorker?.controller != null, null, {
-      timeout: 30000,
-    });
-    // Give workbox a moment to finish precache.
+    await page.waitForFunction(() => navigator.serviceWorker?.controller != null, null, { timeout: 30000 });
     await page.waitForTimeout(1500);
 
-    const title = await page.textContent('.hero-title');
-    console.log('Title:', title?.trim().slice(0, 40));
+    const cards = await page.locator('.route-option').count();
+    assert(cards === 3, `Expected 3 route options, got ${cards}`);
 
-    // Verify the default comparison rendered.
-    const cards = await page.locator('.result-card').count();
-    assert(cards === 3, `Expected 3 result cards, got ${cards}`);
-    const cheapestFare = await page.textContent('.result-card--cheapest .result-stat.is-key .result-stat-value');
-    console.log('Cheapest fare:', cheapestFare?.trim());
-    assert(cheapestFare?.includes('₹'), 'Cheapest fare missing');
+    const summaryFare = await page.textContent('.summary-value');
+    console.log('Summary fare:', summaryFare?.trim());
+    assert(summaryFare?.includes('₹'), 'Fare missing');
 
-    // Sanity check route interaction while online.
+    // Change route while online.
     await page.getByLabel('From station').fill('Rajiv Chowk');
     await page.getByRole('option', { name: /Rajiv Chowk/i }).first().click();
     await page.getByLabel('To station').fill('Dwarka Sector 21');
     await page.getByRole('option', { name: /Dwarka Sector 21/i }).first().click();
     await page.waitForTimeout(300);
-    const activeTitle = await page.textContent('.detail-title');
-    console.log('Detail title:', activeTitle?.trim());
-    assert(activeTitle?.includes('Cheapest'), 'Expected cheapest detail after selection');
 
     // Go offline and reload.
     await context.setOffline(true);
@@ -79,35 +69,28 @@ async function main() {
 
     const response = await page.reload({ waitUntil: 'load', timeout: 60000 });
     console.log('Offline reload status:', response?.status());
-    await page.waitForSelector('.result-card', { timeout: 30000 });
+    await page.waitForSelector('.route-option', { timeout: 30000 });
 
-    // Ensure no external/network requests happened (all should be served from SW/cache or be none).
     const httpRequests = requests.filter((r) => r.url.startsWith('http'));
     const failed = httpRequests.filter((r) => r.failure && !/ERR_ABORTED/i.test(r.failure));
     console.log('Requests during offline reload:', httpRequests.length);
     for (const r of httpRequests.slice(0, 20)) console.log('  -', r.url, r.failure || 'ok');
-    // When offline, the only requests should be the document/navigation served by SW.
-    // Playwright may still record the navigation request; it should not fail due to network.
     assert(failed.length === 0, `Unexpected failed requests while offline: ${JSON.stringify(failed)}`);
 
-    // Verify the app actually works offline: change route and see results.
+    // Verify route planning works offline.
     await page.getByLabel('From station').fill('Noida Sector 51');
     await page.getByRole('option', { name: /Noida Sector 51/i }).first().click();
     await page.getByLabel('To station').fill('Rajiv Chowk');
     await page.getByRole('option', { name: /Rajiv Chowk/i }).first().click();
     await page.waitForTimeout(300);
 
-    const fares = await page.locator('.result-card .result-stat-value').allTextContents();
-    console.log('Offline fares/time/changes values:', fares.slice(0, 9).map((s) => s.trim()));
-    assert(fares.some((t) => t.includes('₹')), 'No fare shown offline');
-    const detailFare = await page.textContent('.detail-fare-value');
-    console.log('Offline detail fare:', detailFare?.trim());
-    assert(detailFare?.includes('₹'), 'No detail fare offline');
+    const fares = await page.locator('.summary-value').first().textContent();
+    console.log('Offline summary fare:', fares?.trim());
+    assert(fares?.includes('₹'), 'No fare shown offline');
 
-    // Switch to fastest tab.
     await page.getByRole('tab', { name: /Fastest/i }).click();
     await page.waitForTimeout(200);
-    const selected = await page.getAttribute('.result-card--fastest', 'aria-selected');
+    const selected = await page.getAttribute('.route-option:has-text("Fastest")', 'aria-selected');
     assert(selected === 'true', 'Fastest tab not selected');
 
     const pageErrorsFatal = pageErrors.filter((e) => !/service worker/i.test(e) && !/workbox/i.test(e));

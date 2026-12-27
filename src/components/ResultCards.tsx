@@ -2,9 +2,6 @@ import { useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { Objective } from '../lib/types';
 import { OBJECTIVES, type JourneySet } from '../lib/router';
-import { OBJECTIVE_META, journeySignature } from '../lib/presentation';
-import { formatDurationCompact, formatRupees } from '../lib/format';
-import { BoltIcon, ChangesIcon, CheckIcon, RupeeIcon } from './icons';
 
 interface ResultCardsProps {
   journeys: JourneySet;
@@ -12,28 +9,14 @@ interface ResultCardsProps {
   onSelect: (objective: Objective) => void;
 }
 
-const OBJECTIVE_ICONS = {
-  cheapest: RupeeIcon,
-  fastest: BoltIcon,
-  fewest: ChangesIcon,
-} as const;
+const LABELS: Record<Objective, string> = {
+  cheapest: 'Cheapest',
+  fastest: 'Fastest',
+  fewest: 'Fewest Changes',
+};
 
 export function ResultCards({ journeys, active, onSelect }: ResultCardsProps) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  // A route that wins two or three categories is still shown in each tab; say so
-  // rather than letting people wonder why the numbers match.
-  const sameAs: Partial<Record<Objective, Objective>> = {};
-  OBJECTIVES.forEach((objective, index) => {
-    const signature = journeySignature(journeys[objective]);
-    for (let earlier = 0; earlier < index; earlier++) {
-      const other = OBJECTIVES[earlier];
-      if (journeySignature(journeys[other]) === signature) {
-        sameAs[objective] = other;
-        break;
-      }
-    }
-  });
 
   const focusTab = (index: number) => {
     const next = OBJECTIVES[index];
@@ -58,73 +41,42 @@ export function ResultCards({ journeys, active, onSelect }: ResultCardsProps) {
   };
 
   return (
-    <div className="result-cards" role="tablist" aria-label="Compare routes by priority">
+    <div className="route-options" role="tablist" aria-label="Route options">
       {OBJECTIVES.map((objective, index) => {
-        const journey = journeys[objective];
-        const meta = OBJECTIVE_META[objective];
-        const Icon = OBJECTIVE_ICONS[objective];
         const selected = objective === active;
-        const duplicate = sameAs[objective];
-        const keyMetric = objective === 'cheapest' ? 'fare' : objective === 'fastest' ? 'time' : 'changes';
         return (
           <button
             key={objective}
             ref={(element) => {
               tabRefs.current[index] = element;
             }}
-            id={`result-tab-${objective}`}
+            id={`route-tab-${objective}`}
             type="button"
             role="tab"
             aria-selected={selected}
             aria-controls="journey-panel"
             tabIndex={selected ? 0 : -1}
-            className={`result-card result-card--${objective}${selected ? ' is-selected' : ''}`}
+            className={`route-option${selected ? ' is-selected' : ''}`}
             onClick={() => onSelect(objective)}
             onKeyDown={(event) => handleKeyDown(event, index)}
           >
-            <span className="result-card-head">
-              <span className="result-card-icon" aria-hidden="true">
-                <Icon size={19} />
-              </span>
-              <span className="result-card-titles">
-                <span className="result-card-name">{meta.label}</span>
-                <span className="result-card-tagline">{meta.tagline}</span>
-              </span>
-              <span className="result-card-check" aria-hidden="true">
-                {selected && <CheckIcon size={15} strokeWidth={2.6} />}
-              </span>
-            </span>
-
-            <span className="result-card-stats">
-              <span className={`result-stat${keyMetric === 'fare' ? ' is-key' : ''}`}>
-                <span className="result-stat-label">Fare</span>
-                <strong className="result-stat-value">{formatRupees(journey.fare)}</strong>
-              </span>
-              <span className={`result-stat${keyMetric === 'time' ? ' is-key' : ''}`}>
-                <span className="result-stat-label">Est. time</span>
-                <strong className="result-stat-value">{formatDurationCompact(journey.timeSec)}</strong>
-              </span>
-              <span className={`result-stat${keyMetric === 'changes' ? ' is-key' : ''}`}>
-                <span className="result-stat-label">Changes</span>
-                <strong className="result-stat-value">{journey.changes}</strong>
-              </span>
-            </span>
-
-            <span className="result-card-foot">
-              {duplicate ? (
-                <span className="result-card-same">Same route as {OBJECTIVE_META[duplicate].label}</span>
-              ) : (
-                <span className="result-card-tickets">
-                  {journey.tickets.length === 1 ? '1 ticket' : `${journey.tickets.length} separate tickets`}
-                </span>
-              )}
-              <span className="result-card-cta" aria-hidden="true">
-                {selected ? 'Showing details' : 'View details'}
-              </span>
+            <span className="route-option-label">{LABELS[objective]}</span>
+            <span className="route-option-meta">
+              {objective === 'cheapest' && `₹${journeys[objective].fare}`}
+              {objective === 'fastest' && formatCompact(journeys[objective].timeSec)}
+              {objective === 'fewest' && `${journeys[objective].changes} change${journeys[objective].changes === 1 ? '' : 's'}`}
             </span>
           </button>
         );
       })}
     </div>
   );
+}
+
+function formatCompact(seconds: number): string {
+  const totalMinutes = seconds <= 0 ? 0 : Math.max(1, Math.round(seconds / 60));
+  if (totalMinutes < 60) return `${totalMinutes} min`;
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return minutes === 0 ? `${hours} hr` : `${hours} hr ${minutes} min`;
 }

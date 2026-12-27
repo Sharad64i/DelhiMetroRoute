@@ -24,8 +24,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png'],
       manifest: {
         id: base,
-        name: 'MetroRoute Delhi NCR',
-        short_name: 'MetroRoute',
+        name: 'DelhiMetroRoute',
+        short_name: 'DelhiMetroRoute',
         description:
           'Offline route planner comparing the cheapest, fastest and fewest-change metro routes across Delhi-NCR: Delhi Metro, Airport Express, Rapid Metro, Noida Aqua Line and Namo Bharat RRTS.',
         lang: 'en',
@@ -34,8 +34,8 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'any',
-        theme_color: '#0a1a2b',
-        background_color: '#f3efe5',
+        theme_color: '#f6f6f6',
+        background_color: '#f6f6f6',
         categories: ['travel', 'navigation', 'utilities'],
         icons: [
           {

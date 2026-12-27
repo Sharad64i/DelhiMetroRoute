@@ -3,17 +3,17 @@ import type { KeyboardEvent } from 'react';
 import type { Network, RawStation } from '../lib/types';
 import { searchStations } from '../lib/search';
 import { lineDisplayName } from '../lib/format';
-import { RouteEndIcon, RouteStartIcon, SearchIcon } from './icons';
+import { SearchIcon } from './icons';
 
 interface StationPickerProps {
   net: Network;
   station: RawStation;
   label: string;
-  variant: 'origin' | 'destination';
+  excludeId?: string;
   onSelect: (station: RawStation) => void;
 }
 
-export function StationPicker({ net, station, label, variant, onSelect }: StationPickerProps) {
+export function StationPicker({ net, station, label, excludeId, onSelect }: StationPickerProps) {
   const inputId = useId();
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -21,30 +21,31 @@ export function StationPicker({ net, station, label, variant, onSelect }: Statio
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
 
-  const hits = useMemo(() => searchStations(net, query, 8), [net, query]);
+  const hits = useMemo(() => {
+    const results = searchStations(net, query, 10);
+    return excludeId ? results.filter((hit) => hit.station.id !== excludeId) : results;
+  }, [net, query, excludeId]);
   const activeIndex = hits.length === 0 ? -1 : Math.min(highlight, hits.length - 1);
 
-  // Keep the visible text in sync when the parent changes the station (swap, example).
   useEffect(() => {
     setQuery(station.name);
     setOpen(false);
   }, [station.id, station.name]);
 
   const choose = (next: RawStation) => {
+    if (next.id === excludeId) return;
     setOpen(false);
     setQuery(next.name);
     setHighlight(0);
     onSelect(next);
-    // Dismiss the software keyboard on phones after a choice.
     inputRef.current?.blur();
   };
 
   const handleFocus = () => {
     setOpen(true);
     setQuery(station.name);
-    const existing = searchStations(net, station.name, 8).findIndex((hit) => hit.station.id === station.id);
+    const existing = hits.findIndex((hit) => hit.station.id === station.id);
     setHighlight(existing >= 0 ? existing : 0);
-    // Select the current name so typing immediately replaces it.
     window.requestAnimationFrame(() => inputRef.current?.select());
   };
 
@@ -84,15 +85,15 @@ export function StationPicker({ net, station, label, variant, onSelect }: Statio
     }
   };
 
-  const MarkerIcon = variant === 'origin' ? RouteStartIcon : RouteEndIcon;
-
   return (
-    <div className={`station-field station-field--${variant}${open ? ' is-open' : ''}`}>
+    <div className={`station-field${open ? ' is-open' : ''}`}>
       <label className="station-label" htmlFor={inputId}>
-        <MarkerIcon size={15} />
         {label}
       </label>
       <div className="station-control">
+        <span className="station-control-icon" aria-hidden="true">
+          <SearchIcon size={16} />
+        </span>
         <input
           ref={inputRef}
           id={inputId}
@@ -108,7 +109,7 @@ export function StationPicker({ net, station, label, variant, onSelect }: Statio
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          placeholder={variant === 'origin' ? 'Search starting station…' : 'Search destination…'}
+          placeholder="Search station"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -119,66 +120,50 @@ export function StationPicker({ net, station, label, variant, onSelect }: Statio
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
         />
-        <span className="station-control-icon" aria-hidden="true">
-          <SearchIcon size={18} />
-        </span>
       </div>
 
       {open && (
         <div className="station-menu">
           {hits.length === 0 ? (
             <p className="station-empty" role="status">
-              No stations match <strong>“{query.trim() || query}”</strong>. Try an English or Hindi name,
-              or a station code like RCK.
+              No stations found. Try another name or code.
             </p>
           ) : (
-            <>
-              {query.trim() === '' && <p className="station-menu-caption">Popular stations</p>}
-              <ul id={listboxId} role="listbox" aria-label={`${label} station suggestions`} className="station-list">
-                {hits.map((hit, index) => {
-                  const lineIndexes = net.stationLines[net.stationIndexById.get(hit.station.id) as number] ?? [];
-                  const active = index === activeIndex;
-                  return (
-                    <li
-                      key={hit.station.id}
-                      id={`${listboxId}-opt-${index}`}
-                      role="option"
-                      aria-selected={active}
-                      className={`station-option${active ? ' is-active' : ''}`}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => choose(hit.station)}
-                      onMouseEnter={() => setHighlight(index)}
-                    >
-                      <span className="station-option-main">
-                        <span className="station-option-name">{hit.station.name}</span>
-                        {hit.station.hi && (
-                          <span className="station-option-hi" lang="hi">
-                            {hit.station.hi}
-                          </span>
-                        )}
-                      </span>
-                      <span className="station-option-lines">
-                        {lineIndexes.map((lineIndex) => {
-                          const line = net.lines[lineIndex];
-                          return (
-                            <span
-                              key={line.id}
-                              className="line-chip line-chip--sm"
-                              style={{ backgroundColor: line.color, color: line.textColor }}
-                            >
-                              {lineDisplayName(line)}
-                            </span>
-                          );
-                        })}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="station-menu-hint" aria-hidden="true">
-                <span>↑ ↓</span> move <span>Enter</span> select <span>Esc</span> close
-              </p>
-            </>
+            <ul id={listboxId} role="listbox" aria-label={`${label} station suggestions`} className="station-list">
+              {hits.map((hit, index) => {
+                const lineIndexes = net.stationLines[net.stationIndexById.get(hit.station.id) as number] ?? [];
+                const active = index === activeIndex;
+                return (
+                  <li
+                    key={hit.station.id}
+                    id={`${listboxId}-opt-${index}`}
+                    role="option"
+                    aria-selected={active}
+                    className={`station-option${active ? ' is-active' : ''}`}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => choose(hit.station)}
+                    onMouseEnter={() => setHighlight(index)}
+                  >
+                    <span className="station-option-main">
+                      <span className="station-option-name">{hit.station.name}</span>
+                      {hit.station.hi && (
+                        <span className="station-option-hi" lang="hi">
+                          {hit.station.hi}
+                        </span>
+                      )}
+                    </span>
+                    <span className="station-option-lines" aria-label={lineIndexes.map((li) => lineDisplayName(net.lines[li])).join(', ')}>
+                      {lineIndexes.slice(0, 3).map((lineIndex) => {
+                        const line = net.lines[lineIndex];
+                        return (
+                          <span key={line.id} className="line-dot" title={lineDisplayName(line)} />
+                        );
+                      })}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
       )}
