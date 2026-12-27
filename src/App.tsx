@@ -244,9 +244,9 @@ export default function App() {
           <p className="made-by">
             <span>Made by Sharad</span>
             <span className="made-by-links">
-              <a className="icon-link" href="https://x.com/Sharad64i" target="_blank" rel="noreferrer noopener" aria-label="X profile">
+              <a className="icon-link" href="https://x.com/Sharad64e" target="_blank" rel="noreferrer noopener" aria-label="X profile">
                 <XIcon size={15} />
-                <span>@Sharad64i</span>
+                <span>@Sharad64e</span>
               </a>
               <a className="icon-link" href="https://github.com/Sharad64i" target="_blank" rel="noreferrer noopener" aria-label="GitHub profile">
                 <GitHubIcon size={15} />
