@@ -1,14 +1,14 @@
 /* DelhiMetroRoute - minimalist monochrome UI */
 :root {
-  --bg: #f6f6f6;
-  --surface: #ffffff;
-  --surface-muted: #f2f2f2;
-  --surface-selected: #e8e8e8;
-  --line: #d6d6d6;
-  --line-strong: #1a1a1a;
-  --text: #161616;
-  --text-muted: #5f5f5f;
-  --text-soft: #7a7a7a;
+  --bg: #f3f1ec;
+  --surface: #faf9f6;
+  --surface-muted: #f2f0eb;
+  --surface-selected: #eae7e1;
+  --line: #d4d1ca;
+  --line-strong: #1c1c1c;
+  --text: #1c1c1c;
+  --text-muted: #5c5c5c;
+  --text-soft: #6f6f6f;
   --radius: 10px;
   --radius-sm: 8px;
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
@@ -58,9 +58,9 @@ ul, ol {
   left: -9999px;
   top: 0;
   padding: 10px 14px;
-  background: #fff;
-  color: #111;
-  border: 1px solid #111;
+  background: #FAF9F6;
+  color: #1C1C1C;
+  border: 1px solid #1C1C1C;
   z-index: 1000;
 }
 .skip-link:focus { left: 8px; top: 8px; }
@@ -71,7 +71,7 @@ ul, ol {
 
 /* Header */
 .site-header {
-  background: #fff;
+  background: #FAF9F6;
   border-bottom: 1px solid var(--line);
 }
 .site-header-inner {
@@ -93,7 +93,7 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #1a1a1a;
+  color: #1C1C1C;
   flex: 0 0 auto;
 }
 .brand-name {
@@ -101,7 +101,7 @@ ul, ol {
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #141414;
+  color: #1C1C1C;
 }
 .brand-subtitle {
   margin-top: 3px;
@@ -124,13 +124,13 @@ ul, ol {
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: #333;
+  color: #3A3A3A;
   flex: 0 0 auto;
   padding: 0;
 }
 .icon-btn:hover {
-  background: #f5f5f5;
-  border-color: #e0e0e0;
+  background: #F2F0EB;
+  border-color: #DDDAD4;
 }
 .icon-btn:focus-visible,
 .swap-btn:focus-visible,
@@ -138,13 +138,13 @@ ul, ol {
 .route-option:focus-visible,
 .day-toggle-option:has(input:focus-visible),
 .mid-stations-summary:focus-visible {
-  outline: 2px solid #555;
+  outline: 2px solid #5C5C5C;
   outline-offset: 2px;
 }
 
 .settings-panel {
-  border-top: 1px solid #ebebeb;
-  background: #fafafa;
+  border-top: 1px solid #E7E4DE;
+  background: #F7F5F1;
 }
 .settings-inner {
   max-width: 1120px;
@@ -158,7 +158,7 @@ ul, ol {
 .settings-label {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #333;
+  color: #3A3A3A;
 }
 .day-toggle {
   display: inline-flex;
@@ -170,17 +170,17 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   padding: 8px 14px;
-  border: 1px solid #cfcfcf;
+  border: 1px solid #CCC9C2;
   border-radius: 8px;
-  background: #fff;
+  background: #FAF9F6;
   font-size: 0.86rem;
-  color: #444;
+  color: #4A4A4A;
   cursor: pointer;
 }
 .day-toggle-option.is-selected {
-  background: #e9e9e9;
-  border-color: #555;
-  color: #111;
+  background: #EAE7E1;
+  border-color: #5C5C5C;
+  color: #1C1C1C;
 }
 .day-toggle-option input {
   position: absolute;
@@ -189,14 +189,14 @@ ul, ol {
 }
 .settings-note {
   font-size: 0.8rem;
-  color: #666;
+  color: #666666;
 }
 .bookmark-note {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 24px 12px;
   font-size: 0.82rem;
-  color: #555;
+  color: #5C5C5C;
 }
 
 /* Page */
@@ -229,7 +229,7 @@ ul, ol {
   margin-bottom: 6px;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #2a2a2a;
+  color: #2A2A2A;
 }
 .station-control {
   position: relative;
@@ -248,22 +248,22 @@ ul, ol {
   min-width: 0;
   height: 52px;
   padding: 10px 14px 10px 42px;
-  border: 1px solid #cfcfcf;
+  border: 1px solid #CCC9C2;
   border-radius: 10px;
-  background: #fff;
+  background: #FAF9F6;
   font-size: 1rem;
   line-height: 1.3;
-  color: #1a1a1a;
+  color: #1C1C1C;
 }
 .station-input::placeholder {
-  color: #8a8a8a;
+  color: #84827D;
 }
 .station-input:hover {
-  border-color: #999;
+  border-color: #8F8D88;
 }
 .station-input:focus {
   outline: none;
-  border-color: #555;
+  border-color: #5C5C5C;
   box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
 }
 
@@ -277,10 +277,10 @@ ul, ol {
   width: 40px;
   height: 40px;
   padding: 0;
-  border: 1px solid #cfcfcf;
+  border: 1px solid #CCC9C2;
   border-radius: 999px;
-  background: #fff;
-  color: #444;
+  background: #FAF9F6;
+  color: #4A4A4A;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -288,8 +288,8 @@ ul, ol {
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 .swap-btn:hover {
-  background: #f5f5f5;
-  border-color: #999;
+  background: #F2F0EB;
+  border-color: #8F8D88;
 }
 
 .station-menu {
@@ -298,8 +298,8 @@ ul, ol {
   left: 0;
   right: 0;
   z-index: 40;
-  background: #fff;
-  border: 1px solid #d2d2d2;
+  background: #FAF9F6;
+  border: 1px solid #D4D1CA;
   border-radius: 10px;
   padding: 4px;
   max-height: min(360px, 55vh);
@@ -322,7 +322,7 @@ ul, ol {
 }
 .station-option:hover,
 .station-option.is-active {
-  background: #f3f3f3;
+  background: #F0EEEA;
 }
 .station-option-main {
   display: flex;
@@ -337,7 +337,7 @@ ul, ol {
 }
 .station-option-hi {
   font-size: 0.8rem;
-  color: #6b6b6b;
+  color: #666666666;
 }
 .station-option-lines {
   display: inline-flex;
@@ -356,16 +356,16 @@ ul, ol {
 .station-empty {
   padding: 14px 10px;
   font-size: 0.88rem;
-  color: #666;
+  color: #666666;
   line-height: 1.6;
 }
 
 .inline-notice {
   padding: 18px 0;
-  color: #555;
+  color: #5C5C5C;
   font-size: 0.95rem;
-  border-top: 1px solid #e3e3e3;
-  border-bottom: 1px solid #e3e3e3;
+  border-top: 1px solid #E2DFD9;
+  border-bottom: 1px solid #E2DFD9;
   margin-bottom: 24px;
 }
 
@@ -380,8 +380,8 @@ ul, ol {
 }
 .route-option {
   appearance: none;
-  border: 1px solid #cfcfcf;
-  background: #fff;
+  border: 1px solid #CCC9C2;
+  background: #FAF9F6;
   border-radius: 10px;
   padding: 22px 16px;
   min-height: 86px;
@@ -400,18 +400,18 @@ ul, ol {
   overflow-wrap: anywhere;
 }
 .route-option:hover {
-  background: #fafafa;
-  border-color: #999;
+  background: #F7F5F1;
+  border-color: #8F8D88;
 }
 .route-option.is-selected {
-  background: #e8e8e8;
-  border-color: #1a1a1a;
-  box-shadow: inset 0 0 0 1px #1a1a1a;
+  background: #EAE7E1;
+  border-color: #1C1C1C;
+  box-shadow: inset 0 0 0 1px #1C1C1C;
 }
 .route-option-label {
   font-size: 1.25rem;
   line-height: 1.2;
-  color: #1a1a1a;
+  color: #1C1C1C;
   font-weight: 400;
 }
 .route-option.is-selected .route-option-label {
@@ -419,7 +419,7 @@ ul, ol {
 }
 .route-option-meta {
   font-size: 0.8rem;
-  color: #666;
+  color: #666666;
   letter-spacing: 0.01em;
 }
 
@@ -428,8 +428,8 @@ ul, ol {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
   align-items: stretch;
-  background: #fff;
-  border: 1px solid #d2d2d2;
+  background: #FAF9F6;
+  border: 1px solid #D4D1CA;
   border-radius: 10px;
   margin-bottom: 12px;
   overflow: hidden;
@@ -441,14 +441,14 @@ ul, ol {
 }
 .summary-divider {
   width: 1px;
-  background: #d8d8d8;
+  background: #D8D5CF;
   align-self: stretch;
   margin: 18px 0;
 }
 .summary-value {
   font-size: clamp(1.35rem, 3.8vw, 2.8rem);
   line-height: 1.15;
-  color: #141414;
+  color: #1C1C1C;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   margin-bottom: 10px;
@@ -457,18 +457,18 @@ ul, ol {
 .rupee { margin-right: 2px; }
 .summary-label {
   font-size: 0.92rem;
-  color: #666;
+  color: #666666;
   line-height: 1.4;
 }
 .fare-meta {
   margin: 0 2px 28px;
   font-size: 0.82rem;
-  color: #6b6b6b;
+  color: #666666666;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
-.meta-dot { color: #999; }
+.meta-dot { color: #8F8D88; }
 
 /* Details / timeline */
 .details-section {
@@ -484,7 +484,7 @@ ul, ol {
 .details-title {
   font-size: 1.6rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #1C1C1C;
   line-height: 1.2;
 }
 
@@ -512,7 +512,7 @@ ul, ol {
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: #2a2a2a;
+  background: #2A2A2A;
   transform: translateX(-50%);
 }
 .tl-entry:first-child .tl-marker::before {
@@ -528,31 +528,31 @@ ul, ol {
   height: 14px;
   margin-top: 6px;
   border-radius: 50%;
-  background: #fff;
-  border: 2px solid #2a2a2a;
+  background: #FAF9F6;
+  border: 2px solid #2A2A2A;
   flex: 0 0 auto;
 }
 .tl-dot--start,
 .tl-dot--destination {
   width: 14px;
   height: 14px;
-  background: #1a1a1a;
-  border-color: #1a1a1a;
+  background: #1C1C1C;
+  border-color: #1C1C1C;
 }
 .tl-dot--interchange {
   width: 16px;
   height: 16px;
   margin-top: 18px;
-  background: #fff;
+  background: #FAF9F6;
   border-width: 2px;
 }
 .tl-dot--small {
   width: 10px;
   height: 10px;
   margin-top: 8px;
-  background: #fff;
+  background: #FAF9F6;
   border-width: 1.5px;
-  border-color: #666;
+  border-color: #666666;
 }
 
 .tl-content {
@@ -573,7 +573,7 @@ ul, ol {
 .tl-station {
   font-size: 1.35rem;
   line-height: 1.25;
-  color: #171717;
+  color: #1C1C1C;
   font-weight: 400;
 }
 .tl-entry--start .tl-station,
@@ -584,14 +584,14 @@ ul, ol {
 .tl-hindi {
   margin-top: 4px;
   font-size: 0.84rem;
-  color: #707070;
+  color: #6F6F6F;
   line-height: 1.4;
 }
 .tl-instruction {
   margin-top: 8px;
   font-size: 0.96rem;
   line-height: 1.75;
-  color: #444;
+  color: #4A4A4A;
 }
 .tl-meta {
   margin-top: 8px;
@@ -610,7 +610,7 @@ ul, ol {
   gap: 8px;
   cursor: pointer;
   font-size: 0.9rem;
-  color: #444;
+  color: #4A4A4A;
   padding: 4px 0;
   user-select: none;
   list-style: none;
@@ -625,18 +625,18 @@ ul, ol {
   justify-content: center;
   width: 18px;
   height: 18px;
-  border: 1px solid #8a8a8a;
+  border: 1px solid #84827D;
   border-radius: 4px;
   font-size: 0.82rem;
   line-height: 1;
-  color: #444;
+  color: #4A4A4A;
   flex: 0 0 auto;
 }
 .mid-stations[open] .mid-stations-summary::before {
   content: "−";
 }
 .mid-stations-summary:hover {
-  color: #111;
+  color: #1C1C1C;
 }
 .mid-stations-note {
   margin-top: 10px;
@@ -645,14 +645,14 @@ ul, ol {
   margin: 10px 0 0;
   padding: 0;
   list-style: none;
-  border-left: 1px solid #d8d8d8;
+  border-left: 1px solid #D8D5CF;
   margin-left: 4px;
 }
 .mid-station {
   position: relative;
   padding: 7px 0 7px 16px;
   font-size: 0.9rem;
-  color: #444;
+  color: #4A4A4A;
   line-height: 1.5;
 }
 .mid-station::before {
@@ -663,22 +663,22 @@ ul, ol {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fff;
+  background: #FAF9F6;
   border: 1px solid #777;
 }
 .mid-station-name {
-  color: #2a2a2a;
+  color: #2A2A2A;
 }
 .mid-station-hi {
   margin-left: 8px;
   font-size: 0.8rem;
-  color: #707070;
+  color: #6F6F6F;
 }
 
 /* Interchange card */
 .interchange-card {
-  background: #f2f2f2;
-  border: 1px solid #cfcfcf;
+  background: #F2F0EB;
+  border: 1px solid #CCC9C2;
   border-radius: 10px;
   padding: 18px 20px;
 }
@@ -698,15 +698,15 @@ ul, ol {
 .info-card {
   margin-top: 34px;
   padding: 18px 20px;
-  background: #f3f3f3;
-  border: 1px solid #d6d6d6;
+  background: #F0EEEA;
+  border: 1px solid #D4D1CA;
   border-radius: 10px;
   display: flex;
   gap: 14px;
   align-items: flex-start;
 }
 .info-card-icon {
-  color: #555;
+  color: #5C5C5C;
   display: inline-flex;
   margin-top: 2px;
   flex: 0 0 auto;
@@ -714,22 +714,22 @@ ul, ol {
 .info-card-text {
   font-size: 0.9rem;
   line-height: 1.75;
-  color: #555;
+  color: #5C5C5C;
 }
 
 .source-note {
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid #dddddd;
+  border-top: 1px solid #DDDAD4;
   font-size: 0.78rem;
   line-height: 1.75;
-  color: #727272;
+  color: #6F6F6F;
 }
 
 .site-footer {
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 1px solid #e3e3e3;
+  border-top: 1px solid #E2DFD9;
 }
 .made-by {
   display: flex;
@@ -738,7 +738,7 @@ ul, ol {
   gap: 12px;
   flex-wrap: wrap;
   font-size: 0.84rem;
-  color: #555;
+  color: #5C5C5C;
 }
 .made-by-links {
   display: inline-flex;
@@ -750,16 +750,16 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #333;
+  color: #3A3A3A;
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
 .icon-link:hover {
-  color: #111;
-  border-bottom-color: #999;
+  color: #1C1C1C;
+  border-bottom-color: #8F8D88;
 }
 .icon-link:focus-visible {
-  outline: 2px solid #555;
+  outline: 2px solid #5C5C5C;
   outline-offset: 2px;
 }
 
@@ -899,7 +899,7 @@ ul, ol {
 }
 
 @media print {
-  body { background: #fff; }
+  body { background: #FAF9F6; }
   .icon-btn, .swap-btn, .skip-link, .bookmark-note { display: none !important; }
   .site-header, .summary-card, .interchange-card, .info-card { box-shadow: none; }
 }
