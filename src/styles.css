@@ -129,7 +129,8 @@ ul, ol {
 .swap-btn:focus-visible,
 .station-input:focus-visible,
 .route-option:focus-visible,
-.day-toggle-option:has(input:focus-visible) {
+.day-toggle-option:has(input:focus-visible),
+.mid-stations-summary:focus-visible {
   outline: 2px solid #555;
   outline-offset: 2px;
 }
@@ -521,6 +522,14 @@ ul, ol {
   background: #fff;
   border-width: 2px;
 }
+.tl-dot--small {
+  width: 10px;
+  height: 10px;
+  margin-top: 8px;
+  background: #fff;
+  border-width: 1.5px;
+  border-color: #666;
+}
 
 .tl-content {
   padding: 0 0 28px;
@@ -565,6 +574,81 @@ ul, ol {
   font-size: 0.8rem;
   line-height: 1.7;
   color: #6a6a6a;
+}
+
+/* Intermediate stations (collapsed by default) */
+.mid-stations {
+  margin: 0;
+}
+.mid-stations-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #444;
+  padding: 4px 0;
+  user-select: none;
+  list-style: none;
+}
+.mid-stations-summary::-webkit-details-marker {
+  display: none;
+}
+.mid-stations-summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #8a8a8a;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  line-height: 1;
+  color: #444;
+  flex: 0 0 auto;
+}
+.mid-stations[open] .mid-stations-summary::before {
+  content: "−";
+}
+.mid-stations-summary:hover {
+  color: #111;
+}
+.mid-stations-note {
+  margin-top: 10px;
+}
+.mid-stations-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid #d8d8d8;
+  margin-left: 4px;
+}
+.mid-station {
+  position: relative;
+  padding: 7px 0 7px 16px;
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.5;
+}
+.mid-station::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 1.05em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #777;
+}
+.mid-station-name {
+  color: #2a2a2a;
+}
+.mid-station-hi {
+  margin-left: 8px;
+  font-size: 0.8rem;
+  color: #707070;
 }
 
 /* Interchange card */

@@ -223,19 +223,6 @@ function renderTimeline(journey: Journey) {
   let key = 0;
   const nextKey = () => key++;
 
-  const pushStation = (stationId: string, lineId: string, note?: string) => {
-    items.push(
-      <div className="tl-entry" key={nextKey()}>
-        <div className="tl-marker" aria-hidden="true"><span className="tl-dot" /></div>
-        <div className="tl-content">
-          <p className="tl-station">{stationName(stationId)}</p>
-          {stationHindi(stationId) && <p className="tl-hindi" lang="hi">{stationHindi(stationId)}</p>}
-          <p className="tl-instruction">{note ?? `Continue on the ${lineDisplayName(net.lineById.get(lineId) ?? { id: lineId, name: lineId })}.`}</p>
-        </div>
-      </div>,
-    );
-  };
-
   const pushStart = (stationId: string, lineId: string, toward: string, waitSec: number) => {
     const line = net.lineById.get(lineId);
     const lineName = line ? lineDisplayName(line) : lineId;
@@ -246,7 +233,8 @@ function renderTimeline(journey: Journey) {
           <p className="tl-label">START</p>
           <p className="tl-station">{stationName(stationId)}</p>
           {stationHindi(stationId) && <p className="tl-hindi" lang="hi">{stationHindi(stationId)}</p>}
-          <p className="tl-instruction">Board the {lineName} {toward}.</p>
+          <p className="tl-instruction">Board the {lineName}.</p>
+          <p className="tl-instruction"><strong>Direction:</strong> {toward}. Follow station signs for the {lineName} platform in this direction.</p>
           <p className="tl-meta">Average waiting time: about {formatMinutesShort(waitSec)}.</p>
         </div>
       </div>,
@@ -288,7 +276,8 @@ function renderTimeline(journey: Journey) {
               ) : (
                 <li>Follow the signs to the {toName}.</li>
               )}
-              <li>Board the {toName} {args.toward}.</li>
+              <li>Board the {toName}.</li>
+              <li><strong>Direction / platform:</strong> {args.toward}. Follow station signs for the {toName} in this direction.</li>
             </ul>
             <p className="tl-meta">
               {args.walkSec ? `Walking time: about ${formatMinutesShort(args.walkSec)}. ` : ''}
@@ -371,13 +360,15 @@ function renderTimeline(journey: Journey) {
               </div>
             </div>,
           );
+          const lineName = lineDisplayName(net.lineById.get(step.lineId) ?? { id: step.lineId, name: step.lineId });
           items.push(
             <div className="tl-entry" key={nextKey()}>
               <div className="tl-marker" aria-hidden="true"><span className="tl-dot" /></div>
               <div className="tl-content">
                 <p className="tl-station">{stationName(step.station)}</p>
                 {stationHindi(step.station) && <p className="tl-hindi" lang="hi">{stationHindi(step.station)}</p>}
-                <p className="tl-instruction">Board the {lineDisplayName(net.lineById.get(step.lineId) ?? { id: step.lineId, name: step.lineId })} {toward}.</p>
+                <p className="tl-instruction">Board the {lineName}.</p>
+                <p className="tl-instruction"><strong>Direction:</strong> {toward}. Follow station signs for the {lineName} platform in this direction.</p>
                 <p className="tl-meta">Average waiting time: about {formatMinutesShort(step.waitSec)}.</p>
               </div>
             </div>,
@@ -409,18 +400,37 @@ function renderTimeline(journey: Journey) {
 
     if (step.type === 'ride') {
       lastRideLineId = step.lineId;
-      // Emit stations after the boarding station. Skip the final station when next step is change/exit (it will be shown there).
-      for (let s = 1; s < step.stations.length; s++) {
-        const stationId = step.stations[s];
-        const isLast = s === step.stations.length - 1;
-        const next = steps[i + 1];
-        const nextIsChange = next?.type === 'change';
-        const nextIsExit = next?.type === 'ticket-end';
-        if (isLast && (nextIsChange || nextIsExit)) {
-          // will be rendered by change/exit handler
-          break;
-        }
-        pushStation(stationId, step.lineId);
+      // Collect intermediate stations (exclude boarding station; exclude final when next is change/exit/destination).
+      const next = steps[i + 1];
+      const nextIsChange = next?.type === 'change';
+      const nextIsExit = next?.type === 'ticket-end';
+      const lastIndex = step.stations.length - 1;
+      const endIndex = (nextIsChange || nextIsExit) ? lastIndex - 1 : lastIndex;
+      const middleStations = step.stations.slice(1, endIndex + 1);
+
+      if (middleStations.length > 0) {
+        const lineName = lineDisplayName(net.lineById.get(step.lineId) ?? { id: step.lineId, name: step.lineId });
+        items.push(
+          <div className="tl-entry tl-entry--group" key={nextKey()}>
+            <div className="tl-marker" aria-hidden="true"><span className="tl-dot tl-dot--small" /></div>
+            <div className="tl-content">
+              <details className="mid-stations">
+                <summary className="mid-stations-summary">
+                  Show intermediate stations ({middleStations.length})
+                </summary>
+                <p className="tl-instruction mid-stations-note">Continue on the {lineName}.</p>
+                <ol className="mid-stations-list">
+                  {middleStations.map((stationId, idx) => (
+                    <li key={`${stationId}-${idx}`} className="mid-station">
+                      <span className="mid-station-name">{stationName(stationId)}</span>
+                      {stationHindi(stationId) && <span className="mid-station-hi" lang="hi">{stationHindi(stationId)}</span>}
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </div>
+          </div>,
+        );
       }
       i++;
       continue;
