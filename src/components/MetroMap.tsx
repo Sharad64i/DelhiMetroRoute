@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import type { WheelEvent as ReactWheelEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { getNetwork } from '../lib/network';
 import { compileRouter, planAll } from '../lib/router';
@@ -110,7 +111,7 @@ export function MetroMap({ dayType, onBack, origin, destination, onSelectOrigin,
         </div>
       </header>
 
-      <div className="map-layout">
+      <motion.div className="map-layout" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
         <aside className="map-panel">
           <div className="map-search">
             <label className="station-label" htmlFor="map-search">Search station</label>
@@ -233,15 +234,23 @@ export function MetroMap({ dayType, onBack, origin, destination, onSelectOrigin,
                 if (!p) return null;
                 const isSel = selected?.id === s.id || origin?.id === s.id || destination?.id === s.id;
                 const isHi = highlighted.has(s.id);
-                const r = isSel ? 6 : isHi ? 5 : 3.2;
+                const r = isSel ? 5.5 : isHi ? 4.5 : 3;
                 return (
                   <g key={s.id} data-station={s.id} onClick={() => { setSelected(s); if (pickMode === 'from') onSelectOrigin(s); else onSelectDestination(s); }} style={{ cursor: 'pointer' }}>
-                    <circle cx={p.x} cy={p.y} r={r} fill={isSel ? '#1c1c1c' : '#f7f3e8'} stroke={isHi ? '#111' : '#555'} strokeWidth={isSel ? 2.5 : 1.4} />
-                    {(isSel || isHi) && (
-                      <text x={p.x + 7} y={p.y - 7} fontSize={isSel ? 10 : 8} fontFamily="Georgia, 'Times New Roman', serif" fill="#1c1c1c">
-                        {s.name}
-                      </text>
-                    )}
+                    <circle cx={p.x} cy={p.y} r={r} fill={isSel ? '#1c1c1c' : '#f7f3e8'} stroke={isHi ? '#111' : '#666'} strokeWidth={isSel ? 2.2 : 1.2} />
+                    <text
+                      x={p.x + 5}
+                      y={p.y - 4}
+                      fontSize={isSel ? 9 : isHi ? 7.5 : 5.2}
+                      fontFamily="Georgia, 'Times New Roman', serif"
+                      fill={isSel ? '#1c1c1c' : isHi ? '#222' : '#555'}
+                      paintOrder="stroke"
+                      stroke="#f7f3e8"
+                      strokeWidth={isSel ? 2 : 1.5}
+                      strokeLinejoin="round"
+                    >
+                      {s.name}
+                    </text>
                   </g>
                 );
               })}
@@ -249,7 +258,7 @@ export function MetroMap({ dayType, onBack, origin, destination, onSelectOrigin,
           </svg>
           <p className="map-hint">Drag to pan. Scroll to zoom. Click a station to select it.</p>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

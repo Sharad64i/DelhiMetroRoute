@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { getNetwork, dayTypeForDate } from './lib/network';
 import { compileRouter, planAll } from './lib/router';
 import { lineDisplayName, formatDuration, formatEffectiveDate, formatMinutesShort, formatRupees, ticketName } from './lib/format';
@@ -142,7 +143,7 @@ export default function App() {
         {bookmarkNote && <p className="bookmark-note" role="status">{bookmarkNote}</p>}
       </header>
 
-      <main id="main-content" className="page">
+      <motion.main id="main-content" className="page" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
         <section className="planner" aria-label="Route planner">
           <div className="station-row">
             <StationPicker
@@ -262,7 +263,7 @@ export default function App() {
             </span>
           </p>
         </footer>
-      </main>
+      </motion.main>
     </div>
   );
 }

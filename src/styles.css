@@ -71,8 +71,10 @@ ul, ol {
 
 /* Header */
 .site-header {
-  background: #f7f3e8;
-  border-bottom: 1px solid var(--line);
+  background: rgba(247, 243, 232, 0.72);
+  border-bottom: 1px solid rgba(207, 198, 182, 0.8);
+  backdrop-filter: blur(14px) saturate(110%);
+  -webkit-backdrop-filter: blur(14px) saturate(110%);
 }
 .site-header-inner {
   max-width: 1120px;
@@ -1034,4 +1036,41 @@ ul, ol {
   .map-layout { padding: 16px 18px 28px; }
   .map-svg { height: 62vh; }
   .fare-day-row { gap: 10px; margin-bottom: 16px; }
+}
+.station-input,
+.route-option,
+.summary-card,
+.info-card,
+.map-station-card,
+.map-route-card,
+.map-legend,
+.map-canvas-wrap,
+.interchange-card,
+.station-menu,
+.map-search-results {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.planner, .details-section, .map-panel, .map-canvas-wrap {
+  animation: fadeUp 220ms ease-out;
+}
+.station-menu, .map-search-results, .bookmark-note {
+  animation: fadeIn 140ms ease-out;
+}
+.route-option, .map-action-btn, .map-nav-btn, .back-btn, .icon-btn, .swap-btn {
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.route-option:hover, .map-action-btn:hover, .map-nav-btn:hover, .back-btn:hover, .icon-btn:hover, .swap-btn:hover {
+  transform: translateY(-1px);
+}
+.route-option:active, .map-action-btn:active, .map-nav-btn:active, .back-btn:active, .icon-btn:active, .swap-btn:active {
+  transform: translateY(0);
 }
